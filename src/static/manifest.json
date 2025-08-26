@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "My First Extension",
+    "version": "0.1",
+    "description": "Extension to...",
+    "permissions": [
+        "storage",
+        "scripting",
+        "activeTab",
+        "background",
+        "tabs"
+    ],
+    "background": {
+        "service_worker": "service_worker.js"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_title": "My First Extension",
+        "default_icon": {
+            "16": "me_64px.png",
+            "48": "me_64px.png"
+        }
+    },
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "options_page": "options.html",
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ]
+}
